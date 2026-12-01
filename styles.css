@@ -406,3 +406,20 @@ html[lang="zh-Hant"] .profile-heading>p:not(.eyebrow):not(.experience-highlights
 .hero-availability{display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border-radius:99px;background:#e3eee8;border:1px solid #bfd7cb;color:#245740;font-size:11px;font-weight:600;letter-spacing:.03em;text-transform:none}
 .hero-availability .status-dot{margin:0;background:#2f7d58;box-shadow:none}
 .profile-heading>p:not(.eyebrow):not(.experience-highlights){font-size:clamp(15px,1.4vw,16.5px);line-height:1.75}
+.cv-location{font-weight:400;font-size:15px;color:#5d6d77;letter-spacing:0}
+@media(max-width:680px){.cv-location{display:block;margin-top:4px;font-size:13px}}
+.cv-contact-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px}
+.cv-contact-row .cv-print-button,.cv-print-button{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border:1px solid var(--ink);border-radius:99px;background:var(--ink);color:#fff;font:600 12px var(--sans);cursor:pointer;text-decoration:none;transition:transform .2s,background .2s}
+.cv-contact-row .cv-print-button:hover,.cv-print-button:hover{transform:translateY(-1px);background:#254057;color:#fff}
+.cv-linkedin-link{font-size:12px;font-weight:600;color:var(--ink-2);text-decoration:underline;text-decoration-color:rgba(51,72,90,.3);text-underline-offset:4px;transition:color .2s}
+.cv-linkedin-link:hover{color:#56839a}
+@media print{
+  @page{margin:12mm 12mm}
+  body{background:#fff;font-size:12px}
+  .site-header,.cv-quick-nav,.copy-button,.copy-status,.cv-print-button,.site-footer,.language-switch{display:none!important}
+  .cv-wrap{width:100%;margin:0;padding:0}
+  .cv-heading{padding-top:0}
+  .cv-role{break-inside:auto;page-break-inside:auto}
+  .cv-role-heading,.cv-phase-heading,.eyebrow,h2,h3{break-after:avoid;page-break-after:avoid}
+  .cv-role-heading,.cv-phase-heading,.cv-role li,.cv-side-section,.cv-education{break-inside:avoid;page-break-inside:avoid}
+}

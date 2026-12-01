@@ -373,9 +373,10 @@ const allWorkItems = [...selectedWork, ...projects];
 
 const pageURL = new URL(window.location.href);
 const isHome = Boolean(document.getElementById('main-content'));
+const isCv = Boolean(document.getElementById('cv-content'));
 const caseSlug = document.getElementById('case-content') ? pageURL.searchParams.get('project') : null;
 const isSeasonsPick = caseSlug === 'seasons-pick';
-const hasLanguagePreview = isHome || Object.hasOwn(caseStudies, caseSlug);
+const hasLanguagePreview = isHome || isCv || Object.hasOwn(caseStudies, caseSlug);
 const requestedLanguage = pageURL.searchParams.get('lang');
 const language = ['zh', 'en'].includes(requestedLanguage)
   ? requestedLanguage
@@ -860,19 +861,36 @@ function renderCaseGallery(p) {
     : '';
 }
 
+function applyStaticChineseAttributes() {
+  document.querySelectorAll('[data-zh]').forEach(element => { element.textContent = element.dataset.zh; });
+  document.querySelectorAll('[data-zh-html]').forEach(element => { element.innerHTML = element.dataset.zhHtml; });
+  document.querySelectorAll('[data-zh-leading]').forEach(element => {
+    element.firstChild.textContent = element.dataset.zhLeading;
+  });
+  document.querySelectorAll('[data-zh-label]').forEach(element => {
+    element.setAttribute('aria-label', element.dataset.zhLabel);
+  });
+  document.querySelectorAll('[data-zh-href]').forEach(element => {
+    element.setAttribute('href', element.dataset.zhHref);
+  });
+  document.querySelectorAll('[data-zh-download]').forEach(element => {
+    element.setAttribute('download', element.dataset.zhDownload);
+  });
+  const description = document.querySelector('meta[name="description"]');
+  if (description?.dataset.zhContent) description.content = description.dataset.zhContent;
+}
+
+function renderCv() {
+  if (!isCv || language !== 'zh') return;
+  applyStaticChineseAttributes();
+  document.title = 'CV — Ally Lin | 資深產品設計師 · B2B SaaS · Product Strategy · AI Builder';
+}
+
 function renderHome() {
   if (!isHome) return;
   const chinese = language === 'zh';
   if (chinese) {
-    document.querySelectorAll('[data-zh]').forEach(element => { element.textContent = element.dataset.zh; });
-    document.querySelectorAll('[data-zh-leading]').forEach(element => {
-      element.firstChild.textContent = element.dataset.zhLeading;
-    });
-    document.querySelectorAll('[data-zh-label]').forEach(element => {
-      element.setAttribute('aria-label', element.dataset.zhLabel);
-    });
-    const description = document.querySelector('meta[name="description"]');
-    description.content = description.dataset.zhContent;
+    applyStaticChineseAttributes();
   }
 
   const grid = document.getElementById('project-grid');
@@ -1050,9 +1068,9 @@ function setupLanguagePreview() {
     nav.querySelector('.nav-contact').lang = 'en';
     nav.setAttribute('aria-label', '網站導覽');
     header.querySelector('.menu-toggle').setAttribute('aria-label', '開啟選單');
-    document.querySelector('.skip-link').textContent = isHome ? '跳到主要內容' : '跳到案例內容';
-    document.querySelector('.site-footer > a:last-child').textContent = isHome ? '返回頂部 ↑' : '所有作品 ↗';
-    if (isHome) document.title = 'Ally Lin — 產品設計師';
+    document.querySelector('.skip-link').textContent = isHome ? '跳到主要內容' : isCv ? '跳到履歷內容' : '跳到案例內容';
+    document.querySelector('.site-footer > a:last-child').textContent = isHome ? '返回頂部 ↑' : isCv ? '精選作品 ↗' : '所有作品 ↗';
+    if (isHome) document.title = 'Ally Lin — 資深產品設計師 | B2B SaaS · Product Strategy · AI Builder';
   }
 
   const selector = document.createElement('nav');
@@ -1215,6 +1233,7 @@ function setupCopyEmail() {
 }
 
 renderHome();
+renderCv();
 renderCase();
 preserveLanguageLinks();
 setupLanguagePreview();
