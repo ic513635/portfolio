@@ -883,7 +883,7 @@ function applyStaticChineseAttributes() {
 function renderCv() {
   if (!isCv || language !== 'zh') return;
   applyStaticChineseAttributes();
-  document.title = 'CV — Ally Lin | 資深產品設計師 · B2B SaaS · Product Strategy · AI Builder';
+  document.title = 'CV — Ally Lin | 資深產品設計師';
 }
 
 function renderHome() {
@@ -1200,6 +1200,9 @@ function setupCopyEmail() {
   const chinese = document.documentElement.lang === 'zh-Hant';
   document.querySelectorAll('[data-copy-email]').forEach(button => {
     const idleLabel = button.textContent;
+    const updateLabel = label => {
+      if (!button.classList.contains('copy-button-icon')) button.textContent = label;
+    };
     button.addEventListener('click', async () => {
       const email = button.getAttribute('data-copy-email');
       const status = button.parentElement.querySelector('.copy-status');
@@ -1218,14 +1221,14 @@ function setupCopyEmail() {
           field.remove();
           if (!copied) throw new Error('Clipboard unavailable');
         }
-        button.textContent = chinese ? '已複製' : 'Copied';
+        updateLabel(chinese ? '已複製' : 'Copied');
         status.textContent = chinese ? '已複製電子郵件地址' : 'Email copied';
       } catch {
-        button.textContent = chinese ? '再試一次' : 'Try again';
+        updateLabel(chinese ? '再試一次' : 'Try again');
         status.textContent = chinese ? '無法複製電子郵件地址' : 'Copy unavailable';
       }
       window.setTimeout(() => {
-        button.textContent = idleLabel;
+        updateLabel(idleLabel);
         status.textContent = '';
       }, 1800);
     });
