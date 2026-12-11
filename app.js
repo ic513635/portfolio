@@ -1,3 +1,14 @@
+const lucideIcon = (name, size = 14) => {
+  const paths = {
+    'arrow-up-right': '<path d="M7 7h10v10"/><path d="M7 17 17 7"/>',
+    'arrow-down': '<path d="M12 5v14"/><path d="m19 12-7 7-7-7"/>',
+    'arrow-up': '<path d="m5 12 7-7 7 7"/><path d="M12 19V5"/>',
+    'arrow-left': '<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>',
+    'arrow-right': '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>'
+  };
+  return `<svg class="lucide-icon" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name]}</svg>`;
+};
+
 const asset = (name) => `public/images/${name}`;
 
 const projects = [
@@ -924,8 +935,8 @@ function projectCard(p, index) {
     ? `<img src="${asset(p.visual)}" alt="${p.visualAlt}" loading="lazy">`
     : `<div class="placeholder-art"><span>3 PRODUCTS</span><b>×</b><span>3 MARKETS</span><small>${p.visualLabel}</small></div>`;
   return `<article class="project-card ${p.tone} ${p.featured ? 'featured-card' : ''}" lang="${p.lang || 'en'}">
-    <a class="project-media" href="case.html?project=${p.id}" aria-label="${chinese ? '查看' : 'Open'} ${p.company}: ${p.title}">${media}<span class="media-index">${String(index + 1).padStart(2, '0')}</span><span class="media-arrow">↗</span></a>
-    <div class="project-info"><div class="project-kicker"><span>${p.company}</span><span>${p.category}</span></div><h3><a href="case.html?project=${p.id}">${p.title}</a></h3><p>${p.summary}</p><a class="project-link" href="case.html?project=${p.id}">${link} <span>↗</span></a></div>
+    <a class="project-media" href="case.html?project=${p.id}" aria-label="${chinese ? '查看' : 'Open'} ${p.company}: ${p.title}">${media}<span class="media-index">${String(index + 1).padStart(2, '0')}</span><span class="media-arrow">${lucideIcon('arrow-up-right', 16)}</span></a>
+    <div class="project-info"><div class="project-kicker"><span>${p.company}</span><span>${p.category}</span></div><h3><a href="case.html?project=${p.id}">${p.title}</a></h3><p>${p.summary}</p><a class="project-link" href="case.html?project=${p.id}">${link} <span>${lucideIcon('arrow-up-right', 14)}</span></a></div>
   </article>`;
 }
 
@@ -999,9 +1010,9 @@ function renderHome() {
         ? `<span class="project-status-pill">${p.lang === 'zh-Hant' ? '已正式上線' : 'Live Product'}</span>`
         : '';
       const actionMarkup = p.featured
-        ? `<div class="project-actions"><a class="project-link" href="case.html?project=${p.id}">${link} <span>↗</span></a>${statusBadge}</div>`
-        : `<a class="project-link" href="case.html?project=${p.id}">${link} <span>↗</span></a>`;
-      return `<article class="project-card project-${p.id} ${p.tone} ${p.featured ? 'featured-card' : ''}" lang="${p.lang || 'en'}"><a class="project-media" href="case.html?project=${p.id}" aria-label="${link} — ${p.title}">${media}<span class="media-index">${String(index + 1).padStart(2, '0')}</span><span class="media-arrow">↗</span></a><div class="project-info"><div class="project-kicker"><span>${p.company}</span><span>${p.tags.join(' · ')}</span></div><h3><a href="case.html?project=${p.id}">${p.title}</a></h3><p>${p.summary}</p>${actionMarkup}</div></article>`;
+        ? `<div class="project-actions"><a class="project-link" href="case.html?project=${p.id}">${link} <span>${lucideIcon('arrow-up-right', 14)}</span></a>${statusBadge}</div>`
+        : `<a class="project-link" href="case.html?project=${p.id}">${link} <span>${lucideIcon('arrow-up-right', 14)}</span></a>`;
+      return `<article class="project-card project-${p.id} ${p.tone} ${p.featured ? 'featured-card' : ''}" lang="${p.lang || 'en'}"><a class="project-media" href="case.html?project=${p.id}" aria-label="${link} — ${p.title}">${media}<span class="media-index">${String(index + 1).padStart(2, '0')}</span><span class="media-arrow">${lucideIcon('arrow-up-right', 16)}</span></a><div class="project-info"><div class="project-kicker"><span>${p.company}</span><span>${p.tags.join(' · ')}</span></div><h3><a href="case.html?project=${p.id}">${p.title}</a></h3><p>${p.summary}</p>${actionMarkup}</div></article>`;
     });
     const existingCards = projects.filter(p => p.id !== 'funpodium')
       .map((project, index) => projectCard(localizeHomeProject(project), index + selectedWork.length));
@@ -1019,7 +1030,7 @@ function renderHome() {
         remainingCards.forEach(card => { card.hidden = expanded; });
         toggle.setAttribute('aria-expanded', String(!expanded));
         toggle.firstChild.textContent = (expanded ? allLabel : fewerLabel) + ' ';
-        toggle.querySelector('span').textContent = expanded ? '↓' : '↑';
+        toggle.querySelector('span').innerHTML = lucideIcon(expanded ? 'arrow-down' : 'arrow-up', 14);
       });
     } else if (toggle) {
       toggle.hidden = true;
@@ -1073,14 +1084,14 @@ function renderCase() {
   const decisions = p.decisions.map((d, i) => `<li><span>0${i+1}</span><p>${d}</p></li>`).join('');
   const prev = allWorkItems[(workIndex - 1 + allWorkItems.length) % allWorkItems.length];
   const next = allWorkItems[(workIndex + 1) % allWorkItems.length];
-  outlet.innerHTML = `<div class="case-top wrap"><a href="index.html#work" class="back-link">← All selected work</a><span class="case-counter">CASE ${String(workIndex + 1).padStart(2, '0')} / ${String(allWorkItems.length).padStart(2, '0')}</span></div>
+  outlet.innerHTML = `<div class="case-top wrap"><a href="index.html#work" class="back-link">${lucideIcon('arrow-left', 14)} All selected work</a><span class="case-counter">CASE ${String(workIndex + 1).padStart(2, '0')} / ${String(allWorkItems.length).padStart(2, '0')}</span></div>
     <section class="case-intro wrap"><p class="eyebrow">${p.company} <span>·</span> ${p.category}</p><h1>${p.title}</h1><p class="case-deck">${p.summary}</p><div class="case-facts">${facts.map(f => `<div><span>${f[0]}</span><b>${f[1]}</b></div>`).join('')}</div></section>
     ${heroVisual}
     <section id="case-story" class="case-story wrap"><div class="story-lead"><p class="eyebrow">THE QUESTION</p><h2>${p.question}</h2></div><div class="story-copy"><div><p class="eyebrow">CONTEXT</p><p>${p.context}</p></div><div><p class="eyebrow">APPROACH</p><p>${p.approach}</p></div></div></section>
     <section id="case-decisions" class="decision-section"><div class="wrap decision-wrap"><div><p class="eyebrow">DESIGN DECISIONS</p><h2>What shaped<br><em>the experience.</em></h2></div><ol>${decisions}</ol></div></section>
     ${extras}
     ${outcomeSection}
-    <nav class="case-pagination wrap" aria-label="Case study navigation"><a href="case.html?project=${prev.id}"><span>← PREVIOUS</span><b>${prev.title}</b><small>${prev.company}</small></a><a href="case.html?project=${next.id}" class="next-case"><span>NEXT →</span><b>${next.title}</b><small>${next.company}</small></a></nav>`;
+    <nav class="case-pagination wrap" aria-label="Case study navigation"><a href="case.html?project=${prev.id}"><span>${lucideIcon('arrow-left', 12)} PREVIOUS</span><b>${prev.title}</b><small>${prev.company}</small></a><a href="case.html?project=${next.id}" class="next-case"><span>NEXT ${lucideIcon('arrow-right', 12)}</span><b>${next.title}</b><small>${next.company}</small></a></nav>`;
   const year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
 }
@@ -1097,17 +1108,17 @@ function renderStructuredSelectedCase(outlet, p, slug) {
   const visual = renderCaseHeroVisual(p);
   const extras = renderCaseGallery(p);
   const chinese = p.lang === 'zh-Hant';
-  const liveLink = p.liveUrl ? `<a class="button button-dark" href="${p.liveUrl}" target="_blank" rel="noreferrer">${chinese ? '體驗線上網站' : 'Visit Live Site'} <span aria-hidden="true">↗</span></a>` : '';
+  const liveLink = p.liveUrl ? `<a class="button button-dark" href="${p.liveUrl}" target="_blank" rel="noreferrer">${chinese ? '體驗線上網站' : 'Visit Live Site'} ${lucideIcon('arrow-up-right', 14)}</a>` : '';
   document.documentElement.lang = p.lang || 'en';
   document.title = `${p.title} — ${p.company} | Ally Lin`;
-  outlet.innerHTML = `<div class="case-top wrap"><a href="index.html#work" class="back-link">${chinese ? '← 返回精選作品' : '← All selected work'}</a><span class="case-counter">${chinese ? '案例' : 'CASE'} ${String(index + 1).padStart(2, '0')} / ${String(allWorkItems.length).padStart(2, '0')}</span></div>
+  outlet.innerHTML = `<div class="case-top wrap"><a href="index.html#work" class="back-link">${lucideIcon('arrow-left', 14)} ${chinese ? '返回精選作品' : 'All selected work'}</a><span class="case-counter">${chinese ? '案例' : 'CASE'} ${String(index + 1).padStart(2, '0')} / ${String(allWorkItems.length).padStart(2, '0')}</span></div>
     <section class="selected-case-intro wrap"><p class="eyebrow">${p.company}</p><h1>${p.title}</h1><p class="case-deck">${p.subtitle}</p><div class="project-tags">${tags}</div><div class="selected-case-meta"><div class="case-facts"><div><span>${chinese ? '角色' : 'Role'}</span><b>${p.roleTitle}</b></div><div><span>${chinese ? '負責範圍' : 'Scope'}</span><b>${p.scope}</b></div><div><span>${chinese ? '時間' : 'When'}</span><b>${p.when}</b></div></div>${liveLink}</div></section>
     ${visual}
     ${p.sections ? renderCaseSections(p.sections, chinese, p.liveUrl) : `<section id="case-story" class="case-story wrap"><div class="story-lead"><p class="eyebrow">${chinese ? '設計問題' : 'THE QUESTION'}</p><h2>${p.question}</h2></div><div class="story-copy"><div><p class="eyebrow">${chinese ? '專案背景' : 'CONTEXT'}</p><p>${p.context}</p></div><div><p class="eyebrow">${chinese ? '設計過程' : 'APPROACH'}</p><p>${p.approach}</p></div></div></section>
     <section id="case-decisions" class="decision-section"><div class="wrap decision-wrap"><div><p class="eyebrow">${chinese ? '設計決策' : 'DESIGN DECISIONS'}</p><h2>${p.decisionsTitle ?? (chinese ? '如何讓後台更好操作？' : 'What shaped<br><em>the experience.</em>')}</h2></div><ol>${decisions}</ol></div></section>
     ${extras}
     <section id="case-outcome" class="outcome-section wrap"><p class="eyebrow">${chinese ? '成果與收穫' : 'OUTCOME & LEARNING'}</p><h2>${p.outcomeTitle ?? (chinese ? '改版後的變化' : 'What we can say<br><em>with confidence.</em>')}</h2><p>${p.outcome}</p></section>`}
-    <nav class="case-pagination wrap" aria-label="${chinese ? '案例導覽' : 'Case study navigation'}"><a href="case.html?project=${prev.id}"><span>${chinese ? '← 上一個案例' : '← PREVIOUS'}</span><b>${prev.title}</b><small>${prev.company}</small></a><a href="case.html?project=${next.id}" class="next-case"><span>${chinese ? '下一個案例 →' : 'NEXT →'}</span><b>${next.title}</b><small>${next.company}</small></a></nav>`;
+    <nav class="case-pagination wrap" aria-label="${chinese ? '案例導覽' : 'Case study navigation'}"><a href="case.html?project=${prev.id}"><span>${lucideIcon('arrow-left', 12)} ${chinese ? '上一個案例' : 'PREVIOUS'}</span><b>${prev.title}</b><small>${prev.company}</small></a><a href="case.html?project=${next.id}" class="next-case"><span>${chinese ? '下一個案例' : 'NEXT'} ${lucideIcon('arrow-right', 12)}</span><b>${next.title}</b><small>${next.company}</small></a></nav>`;
 }
 
 function translateSeasonsPickSections(sections) {
@@ -1137,7 +1148,7 @@ function renderCaseSections(sections, chinese, liveUrl) {
         </div>
         ${visual ? `<div class="case-gallery">${renderCaseSectionFigure(visual)}</div>` : ''}
       </section>`).join('')}</div>`
-      : section.paragraphs ? `<div>${section.paragraphs.map(paragraph => `<p>${paragraph}</p>`).join('')}${section.id === 'outcome' && liveUrl ? `<div class="case-outcome-cta"><a class="button button-dark" href="${liveUrl}" target="_blank" rel="noreferrer">${chinese ? '體驗線上網站' : 'Visit Live Site'} <span aria-hidden="true">↗</span></a></div>` : ''}</div>` : ''}
+      : section.paragraphs ? `<div>${section.paragraphs.map(paragraph => `<p>${paragraph}</p>`).join('')}${section.id === 'outcome' && liveUrl ? `<div class="case-outcome-cta"><a class="button button-dark" href="${liveUrl}" target="_blank" rel="noreferrer">${chinese ? '體驗線上網站' : 'Visit Live Site'} ${lucideIcon('arrow-up-right', 14)}</a></div>` : ''}</div>` : ''}
     ${section.visuals ? `<div class="case-gallery${section.visuals.length === 3 ? ' case-gallery-three' : ''}">${section.visuals.map(renderCaseSectionFigure).join('')}</div>` : ''}
   </section>`).join('')}`;
 }
@@ -1167,7 +1178,7 @@ function setupLanguagePreview() {
     nav.setAttribute('aria-label', '網站導覽');
     header.querySelector('.menu-toggle').setAttribute('aria-label', '開啟選單');
     document.querySelector('.skip-link').textContent = isHome ? '跳到主要內容' : isCv ? '跳到履歷內容' : '跳到案例內容';
-    document.querySelector('.site-footer > a:last-child').textContent = isHome ? '返回頂部 ↑' : isCv ? '精選作品 ↗' : '所有作品 ↗';
+    document.querySelector('.site-footer > a:last-child').innerHTML = isHome ? `返回頂部 ${lucideIcon('arrow-up', 14)}` : isCv ? `精選作品 ${lucideIcon('arrow-up-right', 14)}` : `所有作品 ${lucideIcon('arrow-up-right', 14)}`;
     if (isHome) document.title = 'Ally Lin — 資深產品設計師 | B2B SaaS · Product Strategy · AI Builder';
   }
 
