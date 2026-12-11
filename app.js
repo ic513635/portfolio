@@ -261,38 +261,40 @@ const caseStudies = {
   },
   'seasons-pick': {
     ...selectedWork.find(project => project.id === 'seasons-pick'),
-    visual: 'seasons-pick-case-hero-2x.jpg',
+    liveUrl: 'https://seasons-pick.vercel.app/',
+    visual: 'seasons-pick-v51-zh-hero-full-2x.png?v=2',
     visualSize: [2480, 1600],
-    visualAlt: '好時菜 V4 手機版，由左至右為今日推薦、全部蔬果，以及白梗花椰菜的詳細分析',
-    subtitle: '今天去市場買什麼？看看哪些蔬果正當季，再想想今晚怎麼煮。',
-    roleTitle: 'Product Designer · PM · 前端建置', scope: '使用體驗設計・專案管理・開發與維護', when: '2026 年 11 月・V4 雙語 prototype',
-    caption: 'V4 手機版 prototype。由左至右為今日推薦、全部蔬果與詳細分析。',
+    visualAlt: '好時菜 v5.1 正式版手機畫面，由左至右為今日推薦、全部蔬果的菌菇分類，以及 E1 柳丁的詳細分析',
+    subtitle: '把蔬果行情轉成採買建議，從決定買什麼、和攤商溝通，到回家料理。',
+    roleTitle: '產品設計主導 · 一人與 AI 協作建置', scope: '使用者流程與資訊架構 · Design System · Product Spec · AI 協作開發與上線', when: '2026 年 12 月 10 日正式上線',
+    caption: 'v5.1 正式版手機畫面。由左至右為今日推薦、全部蔬果的菌菇分類，以及柳丁（E1）的詳細分析。',
     sections: [
       {
-        id: 'overview', title: '到了市場，今天可以先買什麼？',
+        id: 'overview', title: '到了市場，怎麼快速決定買什麼？',
         paragraphs: [
-          '訪談發現，職業家長平時沒時間做功課，到了市場常靠眼前直覺挑選，也容易把批發價與零售價混淆。我主導問題定義、MVP 規劃與 Design QA，將第一版目標鎖定在：讓採買者用手機單手快速挑出幾樣當季食材。'
+          '對剛開始自己買菜、下廚的人來說，走到攤位前，面對琳瑯滿目的蔬果，很難當場判斷哪些正當季、哪些正值盛產，以及今天哪些值得買。',
+          '面對 600 多筆開放資料與複雜的農產交易規格，好用的採買工具需要清晰的資訊架構與貼近市場現場的決策流程。我主導整體 UX 架構、Design System 與 Product Spec，並透過 AI 協作獨立完成從 0 到 1 的開發與上線，讓使用者先從今日推薦找到方向，再一路銜接到挑選、買菜字卡與料理指南。'
         ]
       },
       {
-        id: 'recommendations', label: '使用體驗設計', title: '01｜先給一個選擇，再讓人比較',
+        id: 'recommendations', label: '使用體驗設計', title: '01｜先給今日精選品項，再讓人瀏覽更多選擇',
         paragraphs: [
           '面對數百種蔬果，直接列出完整清單容易造成選擇疲勞。首頁採漸進式揭露：先以「今日精選」給還沒想法的人一個低門檻起點，再依類別展開比較；卡片只回答「為什麼現在推薦」，把挑選與料理細節收進詳情頁，維持市場現場的掃讀速度。'
         ],
         visuals: [
-          { file: 'seasons-pick-home-full-2x.jpg', size: [860, 1760], alt: '今日推薦頁的今日精選、分類卡片與完整底部導覽', caption: '今日精選先提供一個採買選擇。' },
-          { file: 'seasons-pick-implementation-photo-2x.jpg', size: [860, 1760], alt: '白梗花椰菜詳細分析頁，顯示採買推薦、挑選方法與料理建議', caption: '點進白梗花椰菜的詳細分析，可以看推薦理由、怎麼挑和怎麼煮。' }
+          { file: 'seasons-pick-v51-zh-picks-full-2x.jpg', size: [471, 1024], alt: '今日推薦頁的今日精選、分類卡片與完整底部導覽', caption: '今日精選先提供一個採買選擇。' },
+          { file: 'seasons-pick-v51-zh-detail-full-2x.jpg', size: [471, 1024], alt: '圓葉菠菜詳情，顯示行情建議、挑選與料理入口及買菜字卡', caption: '圓葉菠菜詳情說明目前的採買建議。選擇「挑選 &amp; 料理」可開啟指南。' }
         ]
       },
       {
         id: 'catalog', title: '02｜以常用品名顯示，將過多的規格整合',
         paragraphs: [
-          '官方 API 提供的品名（例如「萵苣菜 - 本島尖葉」）是消費者平時不會使用的名稱。我先讓 AI 掃描所有官方品名，將不常見的名稱改寫為通俗叫法，再由我逐一人工確認是否符合買菜習慣，透過 AI 與真人的協作把關命名品質，例如在卡片上直接顯示「A 菜」，同時保留官方品名搜尋。',
+          '官方 API 的「萵苣菜 - 本島尖葉」，在市場上通常叫「A 菜」。我用 AI 整理官方品名並提出常用名稱，再逐一確認是否符合日常買菜用語。列表卡片顯示「A 菜」，搜尋也支援官方品名。',
           '此外，我將同一種菜的不同交易規格（如一般、不留葉、留外葉）在列表整併為單張卡片，避免重複品項干擾視線，讓使用者在市場能更快掃完選項；點入詳情頁後再透過分頁切換並獨立計算各規格行情，兼顧快速辨識與數據準確性。'
         ],
         visuals: [
-          { file: 'seasons-pick-catalog-a-choy-2x.jpg', size: [860, 1760], alt: '全部蔬果頁搜尋結果顯示常用品名「A 菜」卡片', caption: '將官方品名改寫為消費者熟悉的「A 菜」呈現於卡片，同時保留搜尋對應能力。' },
-          { file: 'seasons-pick-cabbage-tabs-2x.jpg', size: [860, 1760], alt: '初秋高麗菜詳情頁的一般、不留葉、留外葉規格分頁', caption: '初秋高麗菜在詳情頁以分頁切換一般、不留葉與留外葉。' }
+          { file: 'seasons-pick-v51-li4-zh-2x.jpg', size: [815, 648], alt: 'A 菜詳細分析，顯示官方原名 LI4・萵苣菜 - 本島尖葉與「多比較」訊號', caption: '詳細分析以常用名「A 菜」為標題，並在下方保留官方原名「LI4・萵苣菜 - 本島尖葉」。' },
+          { file: 'seasons-pick-v51-zh-cabbage-full-2x.jpg', size: [815, 746], alt: '初秋高麗菜詳情頁的一般、不留葉、留外葉規格分頁', caption: '初秋高麗菜在詳情頁以分頁切換一般、不留葉與留外葉。' }
         ]
       },
       {
@@ -302,65 +304,111 @@ const caseStudies = {
           '折線顯示週均批發價、長條顯示交易量，讓一般人不用懂統計名詞，也能直覺對照供貨量與價格的消長。缺資料的週次不補零，改以斷線與灰底標示，避免誤讀為零元成交。'
         ],
         visuals: [
-          { file: 'seasons-pick-period-90-2x.jpg', size: [860, 714], alt: '白梗花椰菜近 90 日的價格折線與每日交易量長條', caption: '近 90 日視圖保留每日交易量，方便對照近期價格變化。' },
-          { file: 'seasons-pick-period-365-2x.jpg', size: [860, 714], alt: '白梗花椰菜近一年的價格折線與每週交易量長條', caption: '近一年視圖按週彙整量價，方便把近期的變動放回一整年來看。' }
+          { file: 'seasons-pick-v51-zh-90-full-2x.jpg', size: [815, 746], alt: '白梗花椰菜近 90 日的價格折線與每日交易量長條', caption: '近 90 日視圖保留每日交易量，方便對照近期價格變化。' },
+          { file: 'seasons-pick-v51-zh-365-full-2x.jpg', size: [815, 746], alt: '白梗花椰菜近一年的價格折線與每週交易量長條', caption: '近一年視圖按週彙整量價，方便把近期的變動放回一整年來看。' }
         ]
       },
       {
-        id: 'planning', label: '專案規劃', title: '先聚焦核心採買體驗，再分階段擴充資料深度',
-        paragraphs: [
-          '為降低市場現場的使用門檻，MVP 優先聚焦在「免登入、快速選對當季菜」的核心採買流程，將帳號、零售比價與付費機制規劃為後續擴充模組。資料架構則採三階段漸進擴充，確保每一層決策邏輯都建立在穩定的資料基礎上。'
-        ],
-        milestones: [
-          ['階段一｜建立有意義的推薦訊號 & 品項詳細頁架構', '先抓取 10 日行情進行推薦條件探討，避免過多資訊拖慢開發速度，並以最小數據快速呈現基本 UI 內容。'],
-          ['階段二｜驗證中期價格脈絡與圖表可讀性', '先以葉菜類測試 90 日歷史資料與雙軸圖表，確認手機上的價格位置與供需變化容易判讀後，再擴展至五大類蔬果。'],
-          ['階段三｜補齊全年季節脈絡，維持小螢幕易讀性', '分月回補 365 日資料並設計按週彙整的年度視圖，避免大量數據壓縮手機版面，協助使用者從全年尺度判斷菜價高低。']
-        ],
-        visuals: [
-          { file: 'seasons-pick-period-10-2x.jpg', size: [860, 658], alt: '近期行情分析，比較最近 10 個有效交易日的批發價、到貨量與報價差距', caption: '近 10 天分析把最近 10 個有效交易日與前一段 10 日平均相比，摘要價格、到貨量與報價差距的變化。' }
-        ]
-      },
-      {
-        id: 'implementation', label: '開發與驗收', title: '把設計規範寫成可落地的驗收標準',
-        paragraphs: [
-          '結合既有的 HTML／CSS 基礎與 AI 協作完成首次 API 串接，將 10 層推薦門檻、近 7 日資料新鮮度與例外處理寫成 Product Spec 作為開發驗收標準，確保切換交易規格後的數據連動、圖表期間保留與視覺細節一致落地。'
-        ]
-      },
-      {
-        id: 'outcome', label: '專案成果', title: '從零到一交付可運作的雙語產品 prototype',
-        paragraphs: [
-          'V4 雙語 prototype 完整涵蓋五大類蔬果、634 個官方作物品項代碼與 629,197 筆市場紀錄，成功將龐雜的農業開放資料轉化為市場現場可單手操作的採買決策工具，並建立起可持續擴充的 Design System 與產品規格文件。'
-        ]
-      },
-      {
-        id: 'learnings', label: '設計觀點與反思', title: '把 Design Thinking 帶進資料、開發與系統演進',
+        id: 'shopping-to-table', navLabel: '採買到料理', title: '04｜讓選好的蔬果買得到、煮得成',
         subsections: [
           {
-            title: "01｜把批發資料轉譯為貼近使用者的採買語言",
+            title: '用圖像字卡跨過攤位前的語言障礙',
             paragraphs: [
-              "「拿得到 API 資料」與「幫人做決定」之間隔著一層關鍵的設計轉譯。農糧署 037 API 會因留外葉（<code>LA5</code> vs <code>LA51</code>）或批發用語（「旦蕉」）拆出多筆資料，直接照搬只會增加使用者的閱讀負擔。",
-              "設計師的價值在於定義何時該合併呈現（列表同組一張卡）、何時保留追溯（詳情規格 Tab 與官方原名），並嚴格區分批發參考價與零售估算，確保資訊清楚而不誤導。"
+              '英文版讓不懂華語的使用者能自行瀏覽與選菜。到了攤位，我設計了可直接出示給攤商的蔬果字卡，把蔬果圖片與中文品名放在一起。即使不會念出菜名，使用者也能指著字卡確認要買的品項。'
+            ],
+            visual: { file: 'seasons-pick-v51-zh-shopping-card-full-2x.jpg', size: [830, 1080], alt: '豌豆芽買菜字卡彈窗，顯示蔬果圖片、中文品名與「老闆您好，我要買這個」', caption: '以豌豆芽為例，字卡把品項照片、中文品名與採買用語放在一起，可直接出示給攤商。' }
+          },
+          {
+            title: '在同一頁接續挑選、保存與料理',
+            paragraphs: [
+              '「怎麼挑怎麼煮」依蔬果提供挑選、保存與料理建議，並說明該品項的營養成分。使用者在市場能先確認怎麼挑，回家後也能查怎麼保存，再依手邊食材決定做哪道菜。頁尾接上料理配料的購物連結，需要補買時可直接從該道料理出發。'
+            ],
+            visual: { file: 'seasons-pick-v51-li71-zh-2x.png', size: [634, 470], alt: '紅捲萵苣的詳細分析頁，顯示品項圖片、推薦理由，以及挑選與料理和買菜字卡的按鈕', caption: '紅捲萵苣的詳情頁把兩個入口放在品名下方：點「挑選 &amp; 料理」查看指南，或點「買菜字卡」開啟可出示給攤商的字卡。' }
+          }
+        ]
+      },
+      {
+        id: 'planning', label: '專案規劃', title: '從建立採買推薦，到串起市場與廚房',
+        subsections: [
+          {
+            title: '階段一｜建立有意義的推薦訊號 & 品項詳細頁架構',
+            paragraphs: ['先抓取 10 日行情進行推薦條件探討，避免過多資訊拖慢開發速度，並以最小數據快速呈現基本 UI 內容。']
+          },
+          {
+            title: '階段二｜驗證中期價格脈絡與圖表可讀性',
+            paragraphs: ['先以葉菜類測試 90 日歷史資料與雙軸圖表，確認手機上的價格位置與供需變化容易判讀後，再擴展至五大類蔬果。']
+          },
+          {
+            title: '階段三｜補齊全年季節脈絡，維持小螢幕易讀性',
+            paragraphs: ['分月回補 365 日資料並設計按週彙整的年度視圖，避免大量數據壓縮手機版面，協助使用者從全年尺度判斷菜價高低。']
+          },
+          {
+            title: '階段四｜補上挑選與料理指南，支援跨語言採買',
+            paragraphs: ['加入蔬果挑選與料理指南、英文版與買菜字卡，讓使用者從決定買什麼，到與攤商確認品項、回家料理，都有資訊可用。']
+          }
+        ]
+      },
+      {
+        id: 'implementation', label: '開發與交付', title: '以 UX 規格與 Design System 引導 AI，完成從資料到上線的獨立交付',
+        subsections: [
+          {
+            title: '串接農糧署 API，先定義體驗與數據驗收規則',
+            paragraphs: [
+              '我先在 Product Spec 明訂推薦門檻、近 7 日資料新鮮度與缺值處理原則（如無交易週次不補零），再與 AI 協作串接農糧署 037 API。驗收時逐一核對 90 日區間邊界，並確保使用者切換語言或交易規格後，仍能保留原本選取的圖表期間。'
             ]
           },
           {
-            title: "02｜用多版本 prototype 快速試錯，再用 Design System 維持設計一致性",
+            title: '依買菜到下廚的任務順序，設計 AI 內容產出框架',
             paragraphs: [
-              "在開發初期，我先用輕量、可實際操作的網頁 prototype 做出多個版本並排比較，快速試出最適合手機單手掃讀的排版結構。",
-              "隨著產品加入雙語介面、料理提示與一年期歷史資料，我同時將 Design System 與 Product Spec 製作成可視化的規格網頁，讓自己能隨時用清楚的視覺方式查找規則與對照設計，確保所有頁面與語言版本都維持一致品質，未來擴充功能時也能直接沿用。"
+              '我依照使用者從挑選、保存到料理的實際順序規劃內容結構，讓 AI 協助起草各品項的指南與食譜配料，並將配料與料理情境綁定，讓購物連結能自然接續當下的下廚需求。'
             ]
           },
           {
-            title: "03｜AI 協作的關鍵是定義驗收標準與把關品質",
+            title: '把視覺與辨識度標準寫成可重用的 AI Skill',
             paragraphs: [
-              "AI 能快速產出程式碼，但不會判斷資料在真實世界合不合理。開發期間我多次主導修正關鍵問題：例如發現 AI 抓近 90 日歷史資料時起迄日期算錯、阻止圖表將沒有交易的週次補零，以及要求切換語言或規格後，畫面仍停在使用者原本選的 90 日或一年圖表。",
-              "既有的 HTML／CSS 基礎讓我能把設計要求轉成具體的調整條件（例如數字對齊與圖片留白比例），把設計主導權與品質把關握在手中。"
+              '為了確保數百張蔬果圖在手機卡片上好辨識，我將去背、構圖比例與留白規範整理成 AI Skill 與 prompt 模板進行批次處理，並以實際卡片逐一檢視呈現效果；同時將 Design System 與 Product Spec 整理成可瀏覽的規格頁，讓 AI 與後續擴充都有一致的依據。'
             ]
           },
           {
-            title: "04｜用 AI Skill 統一圖片產出，搭配 Git 版本控管",
+            title: '用 Git 管理版本迭代，獨立發布至 Vercel',
             paragraphs: [
-              "面對數百種蔬果品項的圖片需求，我將去背規格、構圖比例與留白規範寫成專屬的 AI Skill 與 Prompt 模板，批次產出風格統一的透明去背食材圖，取代耗時的手動修圖。",
-              "同時透過 Git 進行嚴謹的版本控管，在每次重大改版與資料調整前保留可回溯的穩定基準，確保用 AI 高速迭代時依然能隨時比對與還原。"
+              '即使是一人開發，我仍透過 Git 為每個主要版本保留可比對與回復的基準，從早期 web prototype 到正式站上線皆獨立完成驗證與發布。'
+            ]
+          }
+        ]
+      },
+      {
+        id: 'outcome', label: '專案成果', title: '從原型到正式上線，串起選菜、採買與料理',
+        paragraphs: [
+          '好時菜於 2026 年 12 月 10 日正式上線。使用者可以用中英文瀏覽當季建議與行情，到攤位出示蔬果字卡，再回到同一個品項頁查看料理方式或補買配料。',
+          '開發階段以五大類蔬果、634 個官方作物代碼和 629,197 筆市場紀錄建立資料基礎。我也留下可持續擴充的 Design System、Product Spec 與版本紀錄，支援後續新增品項、內容與功能。'
+        ]
+      },
+      {
+        id: 'learnings', label: '設計反思', title: '上線後優先驗證的 4 個核心體驗假設',
+        subsections: [
+          {
+            title: '今日精選會影響使用者先看什麼',
+            paragraphs: [
+              '把一項蔬果放在最前面，能幫買菜新手快速開始，也會讓他更傾向先考慮這項。我把推薦理由放在卡片上。下一輪會請使用者先說出自己的選擇理由，再觀察看到攤位的售價與品相後，是否仍能做出自己的判斷。'
+            ]
+          },
+          {
+            title: '合併品項後，仍要看得出規格差異',
+            paragraphs: [
+              '把初秋高麗菜的不同交易規格合併成一張卡，讓列表更容易掃讀，辨認規格的負擔也移到詳情頁。我會用「比較一般與留外葉的行情」這個任務，觀察使用者是否看得出目前選的是哪個規格，以及切換後哪些數字跟著變。'
+            ]
+          },
+          {
+            title: '行情圖要回答買菜時的問題',
+            paragraphs: [
+              '近 90 日保留每日交易量，近一年則按週彙整。這個取捨讓長期趨勢在手機上更容易讀。我會請使用者說明目前價格是否只是比前幾週高，還是放在全年也算偏高，藉此判斷接下來該先調整摘要、圖例，還是兩種期間的切換方式。'
+            ]
+          },
+          {
+            title: '買菜字卡同時有兩位讀者',
+            paragraphs: [
+              '買菜的人要在開口前快速找到字卡，攤商看到螢幕時，需要一眼看懂品項和買家的意思。我會觀察兩件事：不熟華語的使用者能否在需要時自己打開字卡，以及攤商只看畫面能否確認對方要買什麼。這能幫我決定先改善入口，還是調整字卡本身的資訊層級。'
             ]
           }
         ]
@@ -387,55 +435,57 @@ const seasonsPickEnglish = {
   company: 'Personal project',
   title: 'Season’s Pick',
   tags: ['Design × AI', 'Vibe Coding', 'Product Design', 'Design Systems'],
-  visual: 'seasons-pick-en-hero-2x.jpg',
-  visualAlt: 'Season’s Pick English mobile prototype showing Today’s Picks, All Produce, and the white-stem cauliflower detail screen',
-  subtitle: 'What should I pick up at the market today? See what’s in season and get ideas for dinner.',
-  roleTitle: 'Product Designer · PM · Builder',
-  scope: 'UX Design · Project Management · Development and Maintenance',
-  when: 'November 2026 · V4 bilingual prototype',
-  caption: 'V4 English mobile screens showing Today’s Picks, All Produce, and Produce Details from left to right.'
+  visual: 'seasons-pick-v51-en-hero-full-2x.png?v=2',
+  visualAlt: 'Season’s Pick v5.1 English mobile release showing Today’s Picks, the Mushrooms filter in All Produce, and Sweet Orange details',
+  subtitle: 'From produce market data to practical guidance on what to buy, how to ask for it at the stall, and what to cook at home.',
+  roleTitle: 'Lead UX / Product Designer · Solo AI Builder',
+  scope: 'UX Architecture · Design System · Product Spec · AI-Assisted Build & Launch',
+  when: 'Launched December 10, 2026',
+  caption: 'v5.1 English mobile release. From left to right: Today’s Picks, Mushrooms in All Produce, and Sweet Orange details.'
 };
 
 const seasonsPickEnglishSections = {
   overview: {
-    title: 'What should I buy at the market today?',
+    title: 'How can shoppers decide what to buy once they reach the market?',
     paragraphs: [
-      'In interviews, busy working parents said they rarely have time to prep before shopping—forcing split-second choices at the stall and making it easy to confuse wholesale trends with retail prices. I led problem definition, MVP scoping, and QA with one goal for v1: help shoppers pick a few in-season items one-handed on their phones.'
+      'For people just starting to shop for produce and cook at home, a market stall offers plenty of choices and few clues about what’s in season, what’s plentiful, and what’s worth buying today.',
+      'Turning 600+ crop codes and complex market variants into a useful shopping tool takes clear information architecture and stall-ready decision flows. I led the UX architecture, design system, and product spec, and partnered with AI to build and ship Season’s Pick solo from 0 to 1—guiding shoppers from today’s picks to picking tips, visual stall cards, and cooking ideas.'
     ]
   },
   recommendations: {
     label: 'UX Design',
-    title: '01｜Start with one suggestion, then make it easy to compare',
+    title: '01｜Show Today’s Pick first, then let shoppers browse more options',
     paragraphs: [
       'Listing hundreds of items upfront causes decision fatigue. The home screen uses progressive disclosure: Today’s Picks offers one low-friction starting point before shoppers browse by category. Cards answer only why an item is recommended, keeping selection and cooking tips in the detail view so scanning stays fast.'
     ],
     visuals: {
-      'seasons-pick-home-full-2x.jpg': {
-        file: 'seasons-pick-en-picks-2x.jpg',
+      'seasons-pick-v51-zh-picks-full-2x.jpg': {
+        file: 'seasons-pick-v51-en-picks-full-2x.jpg',
         alt: 'English Today’s Picks screen with a featured item and category filters',
         caption: 'The featured item gives shoppers one option to start with.'
       },
-      'seasons-pick-implementation-photo-2x.jpg': {
-        file: 'seasons-pick-en-cauliflower-2x.jpg',
-        alt: 'English white-stem cauliflower detail page with the recommendation and tips for picking and cooking',
-        caption: 'The white-stem cauliflower detail page explains why it’s recommended and how to pick and cook it.'
+      'seasons-pick-v51-zh-detail-full-2x.jpg': {
+        file: 'seasons-pick-v51-en-detail-full-2x.jpg',
+        alt: 'English round-leaf spinach detail page showing market advice and buttons for the cooking guide and shopping card',
+        caption: 'The round-leaf spinach detail page explains the current market advice and provides a shortcut to the picking and cooking guide.'
       }
     }
   },
   catalog: {
     title: '02｜Use familiar names and group market variants',
     paragraphs: [
-      'Official API names like “<span lang="zh-Hant">萵苣菜 - 本島尖葉</span>” are rarely what shoppers say at the market. I had AI scan the full catalog to propose everyday names, then reviewed each one manually to verify shopping familiarity—pairing AI speed with human judgment to display “<span lang="zh-Hant">A 菜</span>” (A choy) on the card while keeping official names searchable.',
+      'The official API records A choy as “<span lang="zh-Hant">萵苣菜 - 本島尖葉</span>,” while shoppers usually call it “<span lang="zh-Hant">A 菜</span>.” I used AI to suggest everyday names across the catalog and reviewed them one by one. List cards use familiar names, and search also accepts the official names.',
       'I also grouped trading variants of the same vegetable (such as standard, outer leaves removed, or outer leaves retained) into a single list card. This eliminates duplicate clutter so shoppers can scan options faster at the stall, while variant tabs in the detail view calculate each price independently.'
     ],
     visuals: {
-      'seasons-pick-catalog-a-choy-2x.jpg': {
-        file: 'seasons-pick-en-a-choy-2x.jpg',
-        alt: 'English All Produce search for official item code LI4 showing one A-Choy Lettuce card',
-        caption: 'Searching for official item code LI4 shows the familiar name “A-Choy Lettuce” on the card.'
+      'seasons-pick-v51-li4-zh-2x.jpg': {
+        file: 'seasons-pick-v51-li4-en-2x.jpg',
+        alt: 'A-Choy Lettuce detail screen showing the Chinese name and the Compare prices signal',
+        caption: 'The English detail screen shows “A-Choy Lettuce” as the title and keeps the Chinese name visible underneath.'
       },
-      'seasons-pick-cabbage-tabs-2x.jpg': {
-        file: 'seasons-pick-en-cabbage-2x.jpg',
+      'seasons-pick-v51-zh-cabbage-full-2x.jpg': {
+        file: 'seasons-pick-v51-en-cabbage-full-2x.jpg',
+        size: [815, 802],
         alt: 'Early Autumn cabbage detail page with three tabs for market variants',
         caption: 'Tabs separate the standard, outer leaves removed, and outer leaves retained variants.'
       }
@@ -448,82 +498,126 @@ const seasonsPickEnglishSections = {
       'Combining the price line with volume bars lets shoppers spot supply-and-price shifts intuitively without reading raw tables. Missing weeks break the line with gray shading instead of plotting zeros, so gaps aren’t mistaken for $0 trades.'
     ],
     visuals: {
-      'seasons-pick-period-90-2x.jpg': {
-        file: 'seasons-pick-en-90-2x.jpg',
+      'seasons-pick-v51-zh-90-full-2x.jpg': {
+        file: 'seasons-pick-v51-en-90-full-2x.jpg',
+        size: [815, 746],
         alt: 'White-stem cauliflower price line and daily volume bars in the 90-day view',
         caption: 'The 90-day view shows daily trading volume alongside recent price changes.'
       },
-      'seasons-pick-period-365-2x.jpg': {
-        file: 'seasons-pick-en-365-2x.jpg',
+      'seasons-pick-v51-zh-365-full-2x.jpg': {
+        file: 'seasons-pick-v51-en-365-full-2x.jpg',
+        size: [815, 746],
         alt: 'White-stem cauliflower price line and weekly volume bars in the one-year view',
         caption: 'The one-year view groups prices and volume by week to put recent changes in context.'
       }
     }
   },
+  'shopping-to-table': {
+    navLabel: 'Market to Kitchen',
+    title: '04｜Help shoppers buy what they choose and turn it into a meal',
+    subsections: [
+      {
+        title: 'Use visual cards to bridge the language gap at the stall',
+        paragraphs: [
+          'The English version lets shoppers who don’t speak Mandarin browse and choose produce on their own. At the stall, they can open a card with the produce photo and its Chinese name and show it to the vendor, giving both people a way to confirm the item without needing to say its name aloud.'
+        ],
+        visual: { file: 'seasons-pick-v51-en-shopping-card-full-2x.jpg', size: [830, 1250], alt: 'Pea sprouts shopping card dialog with a photo, the Chinese name and its pinyin, and a phrase translated into English', caption: 'The pea sprouts card shows the vendor the produce photo and Chinese name. Pinyin and an English translation help shoppers use the phrase.' }
+      },
+      {
+        title: 'Keep picking, storage, and cooking guidance on one page',
+        paragraphs: [
+          'The How to Pick and Cook section offers tips on choosing and storing each item, cooking ideas, and nutrition information. Shoppers can check what to look for at the market, then return to the same page to decide how to store it or what to make. Ingredient shopping links at the bottom help them pick up anything missing from a recipe.'
+        ],
+        visual: { file: 'seasons-pick-v51-li71-en-2x.png', size: [634, 502], alt: 'Red Curly Lettuce detail screen in English with Pick &amp; cook, Shopping card, and a Good buy signal', caption: 'The Red Curly Lettuce (LI71) detail page places “Pick &amp; cook” and “Shopping card” directly below the produce name.' }
+      }
+    ]
+  },
   planning: {
     label: 'Project Planning',
-    title: 'Focus on the core shopping flow, then scale data coverage',
-    paragraphs: [
-      'To keep market-side usage frictionless, the MVP focused on a no-login produce selection flow, positioning accounts, retail price comparisons, and paid features as future expansion modules. Data coverage scaled across three staged waves so each layer of decision logic sat on a clean foundation.'
-    ],
-    milestones: [
-      ['Phase 1 · Meaningful signals & detail architecture', 'Start with a 10-day window to explore recommendation criteria and render the core UI quickly without data overhead slowing down iteration.'],
-      ['Phase 2 · Mid-term price context & chart readability', 'Test 90-day history and dual-axis charts on leafy greens first to confirm mobile readability before scaling to all five categories.'],
-      ['Phase 3 · Full-year seasonal context on small screens', 'Backfill 365 days by month into a weekly-aggregated annual view so shoppers can judge prices across a full year without cluttering mobile screens.']
-    ],
-    visuals: {
-      'seasons-pick-period-10-2x.jpg': {
-        file: 'seasons-pick-en-10-2x.jpg',
-        size: [860, 720],
-        alt: 'Recent market summary comparing wholesale price, volume, and price spread across the latest 10 trading days with valid data',
-        caption: 'The summary compares the latest 10 trading days with valid data against the previous 10-day averages.'
+    title: 'From building produce recommendations to connecting the market and kitchen',
+    subsections: [
+      {
+        title: 'Phase 1 · Meaningful signals & detail architecture',
+        paragraphs: ['Start with a 10-day window to explore recommendation criteria and render the core UI quickly without data overhead slowing down iteration.']
+      },
+      {
+        title: 'Phase 2 · Mid-term price context & chart readability',
+        paragraphs: ['Test 90-day history and dual-axis charts on leafy greens first to confirm mobile readability before scaling to all five categories.']
+      },
+      {
+        title: 'Phase 3 · Full-year seasonal context on small screens',
+        paragraphs: ['Backfill 365 days by month into a weekly-aggregated annual view so shoppers can judge prices across a full year without cluttering mobile screens.']
+      },
+      {
+        title: 'Phase 4 · Add produce guides and support shopping across languages',
+        paragraphs: ['Add picking and cooking guides, an English version, and visual shopping cards to help people choose what to buy, confirm it with a vendor, and cook it at home.']
       }
-    }
+    ]
   },
   implementation: {
-    label: 'Development & QA',
-    title: 'Turn design specs into verifiable delivery standards',
-    paragraphs: [
-      'Pairing HTML/CSS fluency with AI collaboration for my first API integration, I documented 10-tier decision rules, 7-day freshness gates, and edge cases in a Product Spec as our delivery contract—ensuring live data updates, state preservation across variant switches, and visual consistency.'
+    label: 'Development & Delivery',
+    title: 'Steering AI with UX specs and a Design System for solo end-to-end delivery',
+    subsections: [
+      {
+        title: 'Integrate Taiwan’s agricultural market API with upfront UX & data acceptance rules',
+        paragraphs: [
+          'Before partnering with AI to integrate Taiwan’s Agriculture and Food Agency 037 API, I defined recommendation thresholds, a seven-day freshness rule, and missing-data behavior in the Product Spec. In QA, I verified 90-day date boundaries, ensured zero-trade weeks aren’t plotted as $0, and preserved the selected chart period when switching languages or variants.'
+        ]
+      },
+      {
+        title: 'Structure the AI content workflow around the shopper’s journey',
+        paragraphs: [
+          'I structured the content model around a shopper’s journey from picking and storage to cooking, then used AI to draft item guides and recipe ingredients. Tying ingredients directly to each recipe keeps shopping links relevant to what someone is actually cooking.'
+        ]
+      },
+      {
+        title: 'Codify visual & scannability standards into a reusable AI Skill',
+        paragraphs: [
+          'To keep hundreds of produce thumbnails scannable on mobile cards, I codified background removal, framing, aspect ratio, and padding rules into a reusable AI Skill and prompt templates, then reviewed them in live cards. I also documented the Design System and Product Spec as browsable references to keep solo iterations consistent.'
+        ]
+      },
+      {
+        title: 'Track iterations in Git and manage solo releases on Vercel',
+        paragraphs: [
+          'Even as a solo builder, I tracked code and data iterations in Git to maintain comparable, reversible baselines—managing QA and releases from early web prototypes through the Vercel launch.'
+        ]
+      }
     ]
   },
   outcome: {
     label: 'Outcome',
-    title: 'Delivered a working bilingual prototype from zero to one',
+    title: 'From prototype to public launch, connecting shopping and cooking',
     paragraphs: [
-      'V4 is a working bilingual prototype covering five produce categories, 634 official crop codes, and 629,197 market records—transforming raw agricultural open data into a one-handed shopping decision tool backed by a scalable Design System and product specification.'
+      'Season’s Pick launched on December 10, 2026. Shoppers can browse seasonal recommendations and market trends in Chinese or English, show a produce card at the stall, and return to the item page for cooking ideas and ingredient links.',
+      'During development, I built the data foundation with five produce categories, 634 official crop codes, and 629,197 market records. The Design System, Product Spec, and Git history support future additions to the catalog, content, and features.'
     ]
   },
   learnings: {
-    label: 'Design Perspective',
-    title: 'Applying design judgment to data, build, and system scale',
+    label: 'Design Reflection',
+    title: '4 key UX hypotheses to validate post-launch',
     subsections: [
       {
-        title: "01｜Translate wholesale data into shopper-friendly language",
+        title: 'The featured pick shapes what shoppers consider first',
         paragraphs: [
-          "Between getting API data and helping someone decide lies a critical translation layer. The 037 market API splits records by outer-leaf variants (<code>LA5</code> vs. <code>LA51</code>) and wholesale jargon (<span lang=\"zh-Hant\">旦蕉</span>)—copying them directly would overwhelm shoppers at the stall.",
-          "The designer’s job is deciding what to group into one scannable card, what to keep traceable via variant tabs and official names, and how to separate wholesale reference prices from retail estimates."
+          'Featuring one item helps new market shoppers get started and makes that item more likely to be considered. I show the reason for the recommendation on the card. In the next round, I’d ask shoppers why they chose an item, then observe how they make their own decision once they see the price and quality at the stall.'
         ]
       },
       {
-        title: "02｜Compare prototypes quickly, then scale with a Design System",
+        title: 'Grouping items still leaves variants to distinguish',
         paragraphs: [
-          "Early on, I built lightweight, working web prototypes across multiple layout directions to compare them side by side and quickly find the easiest structure to scan on a phone.",
-          "As the product grew to include bilingual UI, cooking tips, and one-year history, I published both the Design System and Product Spec as visual web pages so I could easily look up rules and verify details—keeping visual and interaction quality consistent across every screen and language."
+          'Grouping Early Autumn Cabbage variants into one card makes the list easier to scan and moves the work of distinguishing them to the detail page. I’d ask shoppers to compare the standard and outer-leaves-kept variants, then see whether they can identify the selected tab and tell which figures change when they switch.'
         ]
       },
       {
-        title: "03｜Set acceptance criteria and guard quality when working with AI",
+        title: 'Market charts should answer a shopping question',
         paragraphs: [
-          "AI builds fast, but doesn’t judge whether data makes sense in real life. I stepped in to fix wrong start/end dates in the 90-day history script, stop charts from zero-filling weeks without trades, and keep the user’s selected 90-day or 1-year chart active after switching languages or variants.",
-          "My HTML/CSS foundation let me turn design requirements into concrete adjustments—like tabular number alignment and image padding—keeping design ownership and quality in my hands."
+          'The 90-day view keeps daily trading volume, while the one-year view groups it by week to keep long-term trends legible on a phone. I’d ask shoppers whether the current price is only high compared with recent weeks or also high for the year. Their answers would help me decide what to revise first: the summary, the legend, or the period switch.'
         ]
       },
       {
-        title: "04｜Standardize AI outputs with Skills and Git version control",
+        title: 'The shopping card has two readers',
         paragraphs: [
-          "To scale visual assets across hundreds of produce items, I codified background-removal, framing, and padding rules into reusable AI Skills and prompt templates—batch-producing consistent transparent produce images without manual retouching.",
-          "I also managed the project with Git version control and milestone baselines, ensuring that rapid AI-assisted iterations remained traceable, comparable, and safe to roll back."
+          'Shoppers need to find the card quickly at the stall. Vendors need to recognize the item and understand what the shopper is asking for at a glance. I’d observe whether shoppers who don’t speak Mandarin can open the card on their own and whether vendors can identify what they want to buy from the screen alone. That would tell me whether to improve the entry point or the card’s information hierarchy first.'
         ]
       }
     ]
@@ -902,7 +996,7 @@ function renderHome() {
         : `<div class="work-placeholder"><span>${p.visualLabel}</span><small>Project visual coming soon</small></div>`;
       const link = p.lang === 'zh-Hant' ? '查看案例' : 'View case study';
       const statusBadge = p.featured
-        ? `<span class="project-status-pill">${p.lang === 'zh-Hant' ? 'Live Demo 即將上線' : 'Live site coming soon'}</span>`
+        ? `<span class="project-status-pill">${p.lang === 'zh-Hant' ? '已正式上線' : 'Live Product'}</span>`
         : '';
       const actionMarkup = p.featured
         ? `<div class="project-actions"><a class="project-link" href="case.html?project=${p.id}">${link} <span>↗</span></a>${statusBadge}</div>`
@@ -1003,12 +1097,13 @@ function renderStructuredSelectedCase(outlet, p, slug) {
   const visual = renderCaseHeroVisual(p);
   const extras = renderCaseGallery(p);
   const chinese = p.lang === 'zh-Hant';
+  const liveLink = p.liveUrl ? `<a class="button button-dark" href="${p.liveUrl}" target="_blank" rel="noreferrer">${chinese ? '體驗線上網站' : 'Visit Live Site'} <span aria-hidden="true">↗</span></a>` : '';
   document.documentElement.lang = p.lang || 'en';
   document.title = `${p.title} — ${p.company} | Ally Lin`;
   outlet.innerHTML = `<div class="case-top wrap"><a href="index.html#work" class="back-link">${chinese ? '← 返回精選作品' : '← All selected work'}</a><span class="case-counter">${chinese ? '案例' : 'CASE'} ${String(index + 1).padStart(2, '0')} / ${String(allWorkItems.length).padStart(2, '0')}</span></div>
-    <section class="selected-case-intro wrap"><p class="eyebrow">${p.company}</p><h1>${p.title}</h1><p class="case-deck">${p.subtitle}</p><div class="project-tags">${tags}</div><div class="case-facts"><div><span>${chinese ? '角色' : 'Role'}</span><b>${p.roleTitle}</b></div><div><span>${chinese ? '負責範圍' : 'Scope'}</span><b>${p.scope}</b></div><div><span>${chinese ? '時間' : 'When'}</span><b>${p.when}</b></div></div></section>
+    <section class="selected-case-intro wrap"><p class="eyebrow">${p.company}</p><h1>${p.title}</h1><p class="case-deck">${p.subtitle}</p><div class="project-tags">${tags}</div><div class="selected-case-meta"><div class="case-facts"><div><span>${chinese ? '角色' : 'Role'}</span><b>${p.roleTitle}</b></div><div><span>${chinese ? '負責範圍' : 'Scope'}</span><b>${p.scope}</b></div><div><span>${chinese ? '時間' : 'When'}</span><b>${p.when}</b></div></div>${liveLink}</div></section>
     ${visual}
-    ${p.sections ? renderCaseSections(p.sections, chinese) : `<section id="case-story" class="case-story wrap"><div class="story-lead"><p class="eyebrow">${chinese ? '設計問題' : 'THE QUESTION'}</p><h2>${p.question}</h2></div><div class="story-copy"><div><p class="eyebrow">${chinese ? '專案背景' : 'CONTEXT'}</p><p>${p.context}</p></div><div><p class="eyebrow">${chinese ? '設計過程' : 'APPROACH'}</p><p>${p.approach}</p></div></div></section>
+    ${p.sections ? renderCaseSections(p.sections, chinese, p.liveUrl) : `<section id="case-story" class="case-story wrap"><div class="story-lead"><p class="eyebrow">${chinese ? '設計問題' : 'THE QUESTION'}</p><h2>${p.question}</h2></div><div class="story-copy"><div><p class="eyebrow">${chinese ? '專案背景' : 'CONTEXT'}</p><p>${p.context}</p></div><div><p class="eyebrow">${chinese ? '設計過程' : 'APPROACH'}</p><p>${p.approach}</p></div></div></section>
     <section id="case-decisions" class="decision-section"><div class="wrap decision-wrap"><div><p class="eyebrow">${chinese ? '設計決策' : 'DESIGN DECISIONS'}</p><h2>${p.decisionsTitle ?? (chinese ? '如何讓後台更好操作？' : 'What shaped<br><em>the experience.</em>')}</h2></div><ol>${decisions}</ol></div></section>
     ${extras}
     <section id="case-outcome" class="outcome-section wrap"><p class="eyebrow">${chinese ? '成果與收穫' : 'OUTCOME & LEARNING'}</p><h2>${p.outcomeTitle ?? (chinese ? '改版後的變化' : 'What we can say<br><em>with confidence.</em>')}</h2><p>${p.outcome}</p></section>`}
@@ -1026,30 +1121,33 @@ function translateSeasonsPickSections(sections) {
   });
 }
 
-function renderCaseSections(sections, chinese) {
-  const jumpLinks = sections.filter(section => ['recommendations', 'planning', 'implementation', 'learnings'].includes(section.id));
+function renderCaseSections(sections, chinese, liveUrl) {
+  const jumpLinks = sections.filter(section => ['recommendations', 'shopping-to-table', 'planning', 'implementation', 'outcome', 'learnings'].includes(section.id));
   return `<nav class="case-sections wrap" aria-label="${chinese ? '頁內導覽' : 'On this page'}">
-    ${jumpLinks.map(({ id, label }) => `<a href="#${id}">${label}</a>`).join('')}
+    ${jumpLinks.map(({ id, label, navLabel }) => `<a href="#${id}">${navLabel ?? label}</a>`).join('')}
   </nav>
   ${sections.map(section => `<section id="${section.id}" class="selected-case-section case-feature wrap">
     ${section.label ? `<p class="eyebrow">${section.label}</p>` : ''}
     <h2>${section.title}</h2>
     ${section.subsections
-      ? `<div class="case-subsections">${section.subsections.map(({ title, paragraphs }) => `<section class="case-subsection">
+      ? `<div class="case-subsections">${section.subsections.map(({ title, paragraphs, visual }) => `<section class="case-subsection">
         <h3>${title}</h3>
-        <div class="case-subsection-copy">${paragraphs.map(paragraph => `<p>${paragraph}</p>`).join('')}</div>
+        <div class="case-subsection-copy">
+          ${paragraphs.map(paragraph => `<p>${paragraph}</p>`).join('')}
+        </div>
+        ${visual ? `<div class="case-gallery">${renderCaseSectionFigure(visual)}</div>` : ''}
       </section>`).join('')}</div>`
-      : `<div>${section.paragraphs.map(paragraph => `<p>${paragraph}</p>`).join('')}</div>`}
-    ${section.milestones ? `<dl class="case-facts">${section.milestones.map(([period, goal]) => `<div><dt>${period}</dt><dd>${goal}</dd></div>`).join('')}</dl>` : ''}
-    ${section.visuals ? `<div class="case-gallery${section.visuals.length === 3 ? ' case-gallery-three' : ''}">${section.visuals.map(image => `<figure>
-      ${renderCaseSectionImage(image)}
-      <figcaption>${image.caption}</figcaption>
-    </figure>`).join('')}</div>` : ''}
+      : section.paragraphs ? `<div>${section.paragraphs.map(paragraph => `<p>${paragraph}</p>`).join('')}${section.id === 'outcome' && liveUrl ? `<div class="case-outcome-cta"><a class="button button-dark" href="${liveUrl}" target="_blank" rel="noreferrer">${chinese ? '體驗線上網站' : 'Visit Live Site'} <span aria-hidden="true">↗</span></a></div>` : ''}</div>` : ''}
+    ${section.visuals ? `<div class="case-gallery${section.visuals.length === 3 ? ' case-gallery-three' : ''}">${section.visuals.map(renderCaseSectionFigure).join('')}</div>` : ''}
   </section>`).join('')}`;
 }
 
 function imageSizeAttributes(size) {
   return size ? ` width="${size[0]}" height="${size[1]}"` : '';
+}
+
+function renderCaseSectionFigure(image) {
+  return `<figure>${renderCaseSectionImage(image)}<figcaption>${image.caption}</figcaption></figure>`;
 }
 
 function renderCaseSectionImage(image) {
